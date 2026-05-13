@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>ALEGRINHO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-10;
+    background:
+    radial-gradient(circle at top left,#5eff0030 0%,transparent 30%),
+    radial-gradient(circle at top right,#9d00ff35 0%,transparent 35%),
+    radial-gradient(circle at bottom,#00ffcc20 0%,transparent 40%);
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    backdrop-filter:blur(12px);
+    background:#00000060;
+    border-bottom:1px solid #222;
+    z-index:999;
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:900;
+    background:linear-gradient(90deg,#5eff00,#a200ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#5eff00;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:120px 8%;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+.hero-text h1{
+    font-size:70px;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#5eff00,#a200ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    color:#cfcfcf;
+    font-size:18px;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:18px 35px;
+    border:none;
+    border-radius:50px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:16px;
+}
+
+.btn-primary{
+    background:linear-gradient(90deg,#5eff00,#8f00ff);
+    color:white;
+    box-shadow:0 0 30px #8f00ff80;
+}
+
+.btn-secondary{
+    background:transparent;
+    border:1px solid #5eff00;
+    color:#5eff00;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.03);
+}
+
+.hero-image{
+    flex:1;
+    min-width:300px;
+    text-align:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:500px;
+    border-radius:30px;
+    box-shadow:0 0 50px #8f00ff60;
+}
+
+/* SECTION */
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:50px;
+    margin-bottom:50px;
+}
+
+.section-title span{
+    color:#5eff00;
+}
+
+/* CARDS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#101010;
+    border:1px solid #242424;
+    border-radius:25px;
+    padding:30px;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:#8f00ff20;
+    border-radius:50%;
+    top:-50px;
+    right:-50px;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#8f00ff;
+    box-shadow:0 0 40px #8f00ff40;
+}
+
+.card h3{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#bbb;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.price{
+    font-size:35px;
+    color:#5eff00;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.buy{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(90deg,#5eff00,#8f00ff);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* PROMO */
+
+.promo{
+    margin-top:80px;
+    background:linear-gradient(135deg,#121212,#1f002f);
+    border:1px solid #8f00ff;
+    padding:60px;
+    border-radius:35px;
+    text-align:center;
+    box-shadow:0 0 50px #8f00ff20;
+}
+
+.promo h2{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.promo p{
+    color:#ccc;
+    line-height:1.8;
+    max-width:700px;
+    margin:auto;
+}
+
+.countdown{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.time{
+    background:#0d0d0d;
+    padding:25px;
+    border-radius:20px;
+    min-width:110px;
+    border:1px solid #222;
+}
+
+.time h3{
+    font-size:40px;
+    color:#5eff00;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#25d366;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    text-decoration:none;
+    color:white;
+    box-shadow:0 0 30px #25d36680;
+    z-index:999;
+}
+
+/* FOOTER */
+
+footer{
+    padding:50px 8%;
+    border-top:1px solid #222;
+    text-align:center;
+    color:#777;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .hero-text h1{
+        font-size:50px;
+    }
+
+    .section-title{
+        font-size:38px;
+    }
+
+    .promo h2{
+        font-size:38px;
+    }
+
+    .menu{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<nav>
+
+<div class="nav-container">
+
+<div class="logo">
+ALEGRINHO
+</div>
+
+<div class="menu">
+<a href="">Inicio</a>
+<a href="#produtos">Produtos</a>
+<a href="#promo">Promocoes</a>
+<a href="#contato">Contato</a>
+</div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+A NOSSA LINHA <span class="gradient">PRODUTOS</span> ALEGRINHO
+</h1>
+
+<p>
+Design futurista, visual premium, promocoes especiais,
+efeitos modernos,PROMOCOES ESPECIAIS.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn btn-primary">
+VER OFERTAS
+</button>
+
+<button class="btn btn-secondary">
+EXPLORAR
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<section id="produtos">
+
+<h2 class="section-title">
+?? <span>Destaques</span> em Destaque
+</h2>
+
+<div class="products">
+
+<div class="card">
+<h3>Whey 400g</h3>
+<p>
+Whey De 400g com qualide e confianca.
+</p>
+<div class="price">R$ 40,00</div>
+<button class="buy">Comprar Agora</button>
+</div>
+
+<div class="card">
+<h3>Whey 900g</h3>
+<p>
+Uma Whey De 900g, além de levar ele vc ganha uma seringa gratuita!.
+</p>
+<div class="price">R$ 75,00</div>
+<button class="buy">Comprar Agora</button>
+</div>
+
+<div class="card">
+<h3>Whey 2kg</h3>
+<p>
+Linha mais top 2kg de whey,ganha uma seringa de 10ml!.
+</p>
+<div class="price">R$ 200,00</div>
+<button class="buy">Comprar Agora</button>
+</div>
+
+<div class="card">
+<h3>Vape 30k</h3>
+<p>
+Um vape com 30k de puffs comprando ganha a essencia gratis.
+</p>
+<div class="price">R$ 60,00</div>
+<button class="buy">Comprar Agora</button>
+</div>
+
+<div class="card">
+<h3>Seringa 10ml</h3>
+<p>
+Produto exclusivo comprando 8 vc ganha 2 pilula gratuita!.
+</p>
+<div class="price">R$ 15,00</div>
+<button class="buy">Comprar Agora</button>
+</div>
+
+<div class="card">
+<h3>Pilulas</h3>
+<p>
+Uma cartela vai 10 pilulas!.
+</p>
+<div class="price">R$ 50,00</div>
+<button class="buy">Comprar Agora</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="promo">
+
+<div class="promo">
+
+<h2>
+ PRE-VENDA 50% OFF
+</h2>
+
+<p>
+Promocao exclusiva por tempo limitado.
+Visual moderno, experiência premium
+e ofertas especiais para destacar sua marca.
+</p>
+
+<div class="countdown">
+
+<div class="time">
+<h3 id="days">02</h3>
+<span>Dias</span>
+</div>
+
+<div class="time">
+<h3 id="hours">18</h3>
+<span>Horas</span>
+</div>
+
+<div class="time">
+<h3 id="minutes">43</h3>
+<span>Minutos</span>
+</div>
+
+<div class="time">
+<h3 id="seconds">22</h3>
+<span>Segundos</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer id="contato">
+
+<p>
+© 2026 ALEGRINHO — Sempre inovando!.
+</p>
+
+</footer>
+
+<a class="whatsapp" href="">
+??
+</a>
+
+<script>
+
+const targetDate = new Date().getTime() + (2 * 24 * 60 * 60 * 1000);
+
+setInterval(() => {
+
+const now = new Date().getTime();
+
+const distance = targetDate - now;
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
